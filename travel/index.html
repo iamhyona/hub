@@ -384,7 +384,7 @@ async function trip(id){
   <div class="acts"><button class="btn pri" id="go">${ic("play","play p")}슬라이드쇼</button><button class="btn gl" data-music aria-pressed="${mOn}">${ic("music")}음악</button></div>
  </div><div class="r" style="background-image:url('${c}')"></div></section>
  ${R.length?`<div class="wrap"><section class="sec" style="padding-bottom:0"><div class="sh rv"><div class="tt"><span class="pill">Route</span><h2>지나온 길</h2></div></div>
-  <div class="rtw"><div class="mapc" id="map">${routeSVG(R,1000,1080,{fs:26,pad:130})}<span class="pill">${esc(T.country)}</span></div>
+  <div class="rtw"><div class="mapc" id="map">${routeSVG(R,1000,1080,{fs:innerWidth<900?40:26,pad:innerWidth<900?170:130})}<span class="pill">${esc(T.country)}</span></div>
   <div class="rtx"><div class="kp"><div><em>Distance</em><b>${km(R).toLocaleString()}<small>km</small></b></div><div><em>Days</em><b>${D.days.length}<small>일</small></b></div><div><em>Cities</em><b>${uniq.filter(u=>!/공항/.test(u.n)).length}<small>곳</small></b></div></div>
   <ol class="stops" id="stops">${D.days.map((d,k)=>{const ns=R.filter(p=>p.day===k).map(p=>p.n);const last=k?R.filter(p=>p.day<k).slice(-1)[0]:null;const seq=(last&&ns[0]!==last.n?[last.n]:[]).concat(ns);return `<li data-day="${k}" data-n="${R.filter(p=>p.day<=k).length}"><span>DAY ${String(k+1).padStart(2,"0")} · ${dt(d.date).m}.${dt(d.date).d}</span><b>${esc((seq.length?seq:[d.title]).filter((v,i,a)=>a.indexOf(v)===i||i===a.length-1).join(" → "))}</b></li>`}).join("")}</ol>
   <p style="font-size:12px;color:var(--mute)">거리는 도시 사이 직선 거리를 더한 값이에요</p></div></div></section></div>`:""}

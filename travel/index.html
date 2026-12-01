@@ -84,6 +84,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tabs .sc::-webkit-scrollbar{display:none}
 .tab{height:46px;font-size:14px;color:var(--sub);white-space:nowrap;border-bottom:2px solid transparent;flex:none}
 .tab.on{color:var(--tx);border-color:var(--tx);font-weight:600}
+.vbar{display:flex;align-items:center;gap:12px;padding-top:20px}.vbar .st{flex:1;min-width:0;color:var(--sub);font-size:14px;white-space:nowrap}.vbar .st b{color:var(--tx);font-weight:600}.vbar .chip{height:32px;padding:0 13px}
 .day{padding:40px 0 4px;display:flex;align-items:baseline;gap:10px}
 .day b{font-size:22px;font-weight:700}.day span{color:var(--sub);font-size:14px}
 .ch{padding:20px 0 8px}
@@ -207,16 +208,22 @@ function home(){
 function bindMusic(){app.querySelectorAll("[data-music]").forEach(b=>b.onclick=()=>music(!mOn))}
 
 /* ---- 여행 앨범 ---- */
-let T,D,P=[];
+let T,D,P=[],PA=[],FL="전체",DS=-1;
 async function load(id){
  T=TRIPS.find(t=>t.id===id);if(!T)return false;
  if(!D||D.id!==id){const r=await fetch(`trips/${id}/data.json`);D=await r.json();D.id=id}
- const base=`trips/${id}/`;P=[];
- D.chapters.forEach((c,ci)=>c.items.forEach(it=>P.push(it.v?{v:1,src:`${base}vid/${it.v}.jpg`,vs:`${base}vid/${it.v}.mp4`,w:it.w,h:it.h,d:it.d,ci}:{src:`${base}img/p${String(it.p).padStart(3,"0")}.jpg`,w:it.w,h:it.h,ci})));
- buildLb();return true}
-async function play(id){if(!mOn)music(true);if(await load(id))openSs()}
+ const base=`trips/${id}/`;PA=[];
+ D.chapters.forEach((c,ci)=>c.items.forEach(it=>PA.push(it.v?{v:1,src:`${base}vid/${it.v}.jpg`,vs:`${base}vid/${it.v}.mp4`,w:it.w,h:it.h,d:it.d,ci}:{src:`${base}img/p${String(it.p).padStart(3,"0")}.jpg`,w:it.w,h:it.h,ci})));
+ applyF();return true}
+function applyF(){P=FL==="사진"?PA.filter(p=>!p.v):FL==="영상"?PA.filter(p=>p.v):PA;buildLb()}
+function daySel(){app.querySelectorAll(".ch,.day").forEach(s=>{const sd=s.classList.contains("day")?+s.id.slice(1):+s.dataset.day;s.style.display=DS<0||sd===DS?"":"none"})}
+function renderCh(){const vis=D.chapters.map((c,ci)=>[c,ci,P.filter(p=>p.ci===ci)]).filter(x=>x[2].length);
+ $("#chs").innerHTML=(vis.length?vis.map(([c,ci,ps],n)=>{const first=n===0||vis[n-1][0].day!==c.day,dd=D.days[c.day],nv=ps.filter(p=>p.v).length,np=ps.length-nv;
+  return `${first?`<div class="day" id="d${c.day}"><b>${esc(dd.title)}</b><span>${fd(dd.date)}</span></div>`:""}<section class="ch" data-day="${c.day}"><div class="h"><b>${esc(c.title)}</b><span>${esc(c.time)} · ${[np?`사진 ${np}`:"",nv?`영상 ${nv}`:""].filter(Boolean).join(" · ")}</span></div><p>${esc(c.desc)}</p><div class="grid">${ps.map(p=>{const k=P.indexOf(p);return `<button data-k="${k}" aria-label="${p.v?"영상 재생":"크게 보기"}"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="">${p.v?`<span class="pl">${ic("play")}</span><span class="du">${Math.round(p.d)}초</span>`:""}</button>`}).join("")}</div></section>`}).join(""):`<div class="empty">없어요</div>`)+`<div style="height:64px"></div>`;
+ daySel()}
+async function play(id){FL="전체";DS=-1;if(!mOn)music(true);if(await load(id))openSs()}
 async function trip(id){
- if(!D||D.id!==id)app.innerHTML=`<div class="empty">불러오는 중</div>`;
+ if(!D||D.id!==id){app.innerHTML=`<div class="empty">불러오는 중</div>`;FL="전체"}DS=-1;
  if(!await load(id)){location.hash="#/";return}
  document.title=T.title;const base=`trips/${id}/`;
  const cov=`${base}img/p${String(T.cover).padStart(3,"0")}.jpg`;
@@ -227,12 +234,14 @@ async function trip(id){
   <div class="acts"><button class="btn pri" id="go">${ic("play")}슬라이드쇼</button><button class="btn sec" data-music aria-pressed="${mOn}">${ic("music")}음악</button></div>
  </div></div></section>
  <nav class="tabs"><div class="sc"><button class="tab on" data-d="-1">전체</button>${D.days.map((d,k)=>{const a=dt(d.date);return `<button class="tab" data-d="${k}">${a.m}.${a.d} ${esc(d.title)}</button>`}).join("")}</div></nav>
- <main class="wrap" id="chs">${D.chapters.map((c,ci)=>{const first=ci===0||D.chapters[ci-1].day!==c.day,dd=D.days[c.day],ps=P.filter(p=>p.ci===ci),nv=ps.filter(p=>p.v).length;
-  return `${first?`<div class="day" id="d${c.day}"><b>${esc(dd.title)}</b><span>${fd(dd.date)}</span></div>`:""}<section class="ch" data-day="${c.day}"><div class="h"><b>${esc(c.title)}</b><span>${esc(c.time)} · 사진 ${ps.length-nv}${nv?` · 영상 ${nv}`:""}</span></div><p>${esc(c.desc)}</p><div class="grid">${ps.map(p=>{const k=P.indexOf(p);return `<button data-k="${k}" aria-label="${p.v?"영상 재생":"크게 보기"}"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="">${p.v?`<span class="pl">${ic("play")}</span><span class="du">${Math.round(p.d)}초</span>`:""}</button>`}).join("")}</div></section>`}).join("")}<div style="height:64px"></div></main>`;
+ <div class="wrap vbar"><span class="st">사진 <b>${PA.filter(p=>!p.v).length}</b> · 영상 <b>${PA.filter(p=>p.v).length}</b></span><div class="chips">${["전체","사진","영상"].map(v=>`<button class="chip vf${v===FL?" on":""}" data-f="${v}">${v}</button>`).join("")}</div></div>
+ <main class="wrap" id="chs"></main>`;
+ renderCh();
  bindMusic();
  $("#go").onclick=openSs;
+ app.querySelectorAll(".vf").forEach(b=>b.onclick=()=>{FL=b.dataset.f;app.querySelectorAll(".vf").forEach(x=>x.classList.toggle("on",x===b));applyF();renderCh()});
  $("#chs").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)openLb(+b.dataset.k)};
- app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{app.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));const d=+b.dataset.d;app.querySelectorAll(".ch,.day").forEach(s=>{const sd=s.classList.contains("day")?+s.id.slice(1):+s.dataset.day;s.style.display=d<0||sd===d?"":"none"});window.scrollTo({top:$(".tabs").offsetTop-56+1,behavior:"smooth"})});
+ app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{app.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));DS=+b.dataset.d;daySel();window.scrollTo({top:$(".tabs").offsetTop-56+1,behavior:"smooth"})});
  window.scrollTo(0,0);
 }
 

@@ -124,7 +124,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-width:720px){
  .wrap,.tabs .sc{padding:0 16px}
  .hd{padding:20px 0 16px}
- .cards{margin:0 -16px;padding:4px 16px 8px;scroll-padding:0 16px;gap:12px}.tc{flex-basis:calc(100vw - 56px);max-width:420px}
+ .cards{margin:0 -16px;padding:4px 16px 8px;scroll-padding:0 16px;gap:12px}.tc{flex-basis:calc(100vw - 32px);max-width:none;scroll-snap-align:center}
  .grid{columns:2;column-gap:6px}.grid button{margin-bottom:6px}
  .nv{display:none}
  .hero{height:58vh}
@@ -201,7 +201,7 @@ function home(){
  <p class="foot">새 여행은 사진 폴더를 알려 주시면 추가돼요</p></main>`;
  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;try{localStorage.setItem("tr:view",VIEW)}catch(e){}home()});
  app.querySelectorAll(".tc").forEach(c=>c.onclick=e=>{if(e.target.closest("a"))return;play(c.dataset.play)});
- app.querySelectorAll(".cards").forEach(r=>r.addEventListener("scroll",()=>{const ds=r.nextElementSibling;if(!ds||!ds.classList.contains("dots"))return;const w=r.firstElementChild.offsetWidth+12,k=Math.round(r.scrollLeft/w);[...ds.children].forEach((d,i)=>d.classList.toggle("on",i===k))}));
+ app.querySelectorAll(".cards").forEach(r=>r.addEventListener("scroll",()=>{const ds=r.nextElementSibling;if(!ds||!ds.classList.contains("dots"))return;const w=r.firstElementChild.offsetWidth+parseFloat(getComputedStyle(r).columnGap||16),k=Math.round(r.scrollLeft/w);[...ds.children].forEach((d,i)=>d.classList.toggle("on",i===k))}));
  bindMusic();
 }
 function bindMusic(){app.querySelectorAll("[data-music]").forEach(b=>b.onclick=()=>music(!mOn))}

@@ -122,11 +122,40 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ss .cap b{display:block;font-size:clamp(22px,3.6vw,34px);font-weight:700}
 .ss .cap span{font-size:14px;opacity:.85}
 .ss .pg{position:absolute;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:3;transition:width .3s}
+
+/* 썸네일: 정사각 칸, 왼쪽→오른쪽 시간 순서 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;columns:auto}
+.grid button{margin:0;border-radius:6px;aspect-ratio:1}
+.grid img{width:100%;height:100%;object-fit:cover}
+/* PC 대표 배너 · 카드 4열 · 앨범 머리 좌우 */
+.feat{display:none}
+@media(min-width:900px){
+ .feat{display:grid;grid-template-columns:1fr 360px;gap:0;background:var(--card);border-radius:20px;overflow:hidden;margin:4px 0 40px;position:relative;cursor:pointer}
+ .feat .bgx{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(40px) brightness(.35);transform:scale(1.2)}
+ .feat .tx{position:relative;padding:48px;display:flex;flex-direction:column;justify-content:flex-end;min-height:460px}
+ .feat .lb2{font-size:13px;color:var(--acc);font-weight:600;letter-spacing:.02em}
+ .feat h3{font-size:40px;font-weight:800;line-height:1.2;margin:8px 0 12px}
+ .feat .t2{font-size:15px;color:rgba(255,255,255,.8)}.feat .wk{color:rgba(255,255,255,.55)}
+ .feat .t3{font-size:14px;color:rgba(255,255,255,.6);margin-top:6px}
+ .feat .tags{margin-top:16px}.feat .tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+ .feat .acts{display:flex;gap:8px;margin-top:24px}
+ .feat .ph2{position:relative;background:center/cover no-repeat}
+ .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;overflow:visible;margin:0;padding:0}
+ .tc{flex:none}
+ .dots{display:none}
+ .hero{height:auto;background:none;overflow:hidden}
+ .hero::after{display:none}
+ .hero .hb{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(40px) brightness(.3);transform:scale(1.2)}
+ .hero .in{position:relative}
+ .hero .in .wrap{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:end;padding-top:48px;padding-bottom:48px}
+ .hero .hp{width:340px;aspect-ratio:3/4;border-radius:16px;background:center/cover no-repeat;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+}
+@media(max-width:899px){.hero .hp,.hero .hb{display:none}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:3px}.grid button{border-radius:3px}}
 @media(max-width:720px){
  .wrap,.tabs .sc{padding:0 16px}
  .hd{padding:20px 0 16px}
  .cards{margin:0 -16px;padding:4px 16px 8px;scroll-padding:0 16px;gap:12px}.tc{flex-basis:calc(100vw - 32px);max-width:none;scroll-snap-align:center}
- .grid{columns:2;column-gap:6px}.grid button{margin-bottom:6px}
  .nv{display:none}
  .hero{height:58vh}
  .day{padding-top:32px}
@@ -189,19 +218,26 @@ function card(t){const base=`trips/${t.id}/`;return `<div class="tc" data-play="
  <div class="ph" style="background-image:url('${base}img/p${String(t.cover).padStart(3,"0")}.jpg')"><span class="pb">${ic("play")}</span>
  <div class="ov"><div class="t1">${esc(t.title)}</div><div class="t2">${range(t.start,t.end)} · ${nights(t.start,t.end)}</div><div class="t3" style="color:rgba(255,255,255,.65)">${esc(t.country)} · ${t.places.map(esc).join(" · ")}</div></div></div>
  <div class="ft"><div class="tags">${t.themes.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div><a class="ab" href="#/${t.id}" aria-label="앨범 보기">${ic("photo")}앨범</a></div></div>`}
+function feat(t){const c=`trips/${t.id}/img/p${String(t.cover).padStart(3,"0")}.jpg`;return `<section class="feat" data-play="${t.id}" role="button" aria-label="${esc(t.title)} 슬라이드쇼"><div class="bgx" style="background-image:url('${c}')"></div>
+ <div class="tx"><div class="lb2">최근 여행</div><h3>${esc(t.title)}</h3><div class="t2">${range(t.start,t.end)} · ${nights(t.start,t.end)}</div><div class="t3">${esc(t.country)} · ${t.places.map(esc).join(" · ")} · 사진 ${t.photos} · 영상 ${t.videos}</div>
+ <div class="tags">${t.themes.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+ <div class="acts"><button class="btn pri">${ic("play")}슬라이드쇼</button><a class="btn sec" href="#/${t.id}">${ic("photo")}앨범</a></div></div>
+ <div class="ph2" style="background-image:url('${c}')"></div></section>`}
+let PCm=matchMedia("(min-width:900px)");PCm.addEventListener("change",()=>{if(!location.hash.replace(/^#\/?/,""))home()});
 function home(){
  document.title="여행 앨범";
  const P=TRIPS.reduce((a,t)=>a+t.photos,0),V=TRIPS.reduce((a,t)=>a+t.videos,0);
- const sorted=[...TRIPS].sort((a,b)=>b.start.localeCompare(a.start));let groups=[];
+ const sorted0=[...TRIPS].sort((a,b)=>b.start.localeCompare(a.start)),PC=matchMedia("(min-width:900px)").matches,F=sorted0[0];
+ const sorted=PC&&F?sorted0.slice(1):sorted0;let groups=[];
  if(VIEW==="기간별"){const m={};sorted.forEach(t=>{(m[t.start.slice(0,4)]??=[]).push(t)});groups=Object.keys(m).sort().reverse().map(k=>[k+"년",m[k]])}
  else{const m={};sorted.forEach(t=>t.themes.forEach(x=>(m[x]??=[]).push(t)));groups=Object.keys(m).sort((a,b)=>m[b].length-m[a].length||a.localeCompare(b)).map(k=>[k,m[k]])}
  app.innerHTML=`<header class="top"><div class="wrap"><h1>여행 앨범</h1><button class="ib" data-music aria-pressed="${mOn}" aria-label="배경음악">${ic("music")}</button></div></header>
  <main class="wrap"><div class="hd"><div class="st">여행 <b>${TRIPS.length}</b> · 사진 <b>${P.toLocaleString()}</b> · 영상 <b>${V}</b></div>
  <div class="chips">${["기간별","테마별"].map(v=>`<button class="chip${v===VIEW?" on":""}" data-v="${v}">${v}</button>`).join("")}</div></div>
- ${groups.length?groups.map(([h,a])=>`<section class="grp"><h2><b>${esc(h)}</b>${a.length}개</h2><div class="cards">${a.map(card).join("")}</div>${a.length>1?`<div class="dots">${a.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div>`:""}</section>`).join(""):`<div class="empty">아직 여행이 없어요</div>`}
+ ${F?feat(F):""}${groups.length?groups.map(([h,a])=>`<section class="grp"><h2><b>${esc(h)}</b>${a.length}개</h2><div class="cards">${a.map(card).join("")}</div>${a.length>1?`<div class="dots">${a.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div>`:""}</section>`).join(""):(F?"":`<div class="empty">아직 여행이 없어요</div>`)}
  <p class="foot">새 여행은 사진 폴더를 알려 주시면 추가돼요</p></main>`;
  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;try{localStorage.setItem("tr:view",VIEW)}catch(e){}home()});
- app.querySelectorAll(".tc").forEach(c=>c.onclick=e=>{if(e.target.closest("a"))return;play(c.dataset.play)});
+ app.querySelectorAll(".tc,.feat").forEach(c=>c.onclick=e=>{if(e.target.closest("a"))return;play(c.dataset.play)});
  app.querySelectorAll(".cards").forEach(r=>r.addEventListener("scroll",()=>{const ds=r.nextElementSibling;if(!ds||!ds.classList.contains("dots"))return;const w=r.firstElementChild.offsetWidth+parseFloat(getComputedStyle(r).columnGap||16),k=Math.round(r.scrollLeft/w);[...ds.children].forEach((d,i)=>d.classList.toggle("on",i===k))}));
  bindMusic();
 }
@@ -228,11 +264,11 @@ async function trip(id){
  document.title=T.title;const base=`trips/${id}/`;
  const cov=`${base}img/p${String(T.cover).padStart(3,"0")}.jpg`;
  app.innerHTML=`<header class="top"><div class="wrap"><a class="ib" href="#/" aria-label="여행 목록">${ic("back")}</a><h1>${esc(T.title)}</h1><button class="ib" data-music aria-pressed="${mOn}" aria-label="배경음악">${ic("music")}</button></div></header>
- <section class="hero" style="background-image:url('${cov}')"><div class="in"><div class="wrap">
+ <section class="hero" style="background-image:url('${cov}')"><div class="hb" style="background-image:url('${cov}')"></div><div class="in"><div class="wrap"><div>
   <div class="sb">${esc(T.sub||"")}</div><h2>${esc(T.title)}</h2>
   <div class="mt"><span>${range(T.start,T.end)} · ${nights(T.start,T.end)}</span><span>${esc(T.places.join(" · "))}</span><span>사진 ${T.photos} · 영상 ${T.videos}</span></div>
   <div class="acts"><button class="btn pri" id="go">${ic("play")}슬라이드쇼</button><button class="btn sec" data-music aria-pressed="${mOn}">${ic("music")}음악</button></div>
- </div></div></section>
+ </div><div class="hp" style="background-image:url('${cov}')"></div></div></div></section>
  <nav class="tabs"><div class="sc"><button class="tab on" data-d="-1">전체</button>${D.days.map((d,k)=>{const a=dt(d.date);return `<button class="tab" data-d="${k}">${a.m}.${a.d} ${esc(d.title)}</button>`}).join("")}</div></nav>
  <div class="wrap vbar"><span class="st">사진 <b>${PA.filter(p=>!p.v).length}</b> · 영상 <b>${PA.filter(p=>p.v).length}</b></span><div class="chips">${["전체","사진","영상"].map(v=>`<button class="chip vf${v===FL?" on":""}" data-f="${v}">${v}</button>`).join("")}</div></div>
  <main class="wrap" id="chs"></main>`;

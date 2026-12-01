@@ -146,7 +146,7 @@ svg.i.p{fill:currentColor;stroke:none}
 .day{display:grid;grid-template-columns:180px 1fr;gap:24px;padding-top:72px}
 .day .dl{position:sticky;top:140px;align-self:start}
 .day .dl b{display:block;font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.2;margin-top:12px;letter-spacing:-.02em}
-.day .dl span{display:block;font-size:13px;color:var(--sub);margin-top:6px}
+.day .dl .dd{display:block;font-size:13px;color:var(--sub);margin-top:6px}
 .day .dr{border-left:2px solid var(--line);padding-left:28px}
 .ch{padding:0 0 44px;position:relative}
 .ch::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:7px;background:var(--bg);border:2px solid var(--olive)}
@@ -220,7 +220,7 @@ svg.i.p{fill:currentColor;stroke:none}
  .tabs{top:70px;margin-top:40px}
  .day{grid-template-columns:1fr;gap:16px;padding-top:44px}
  .day .dl{position:static;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
- .day .dl b{font-size:24px;margin:0}.day .dl span{margin:0}
+ .day .dl b{font-size:24px;margin:0}.day .dl .dd{margin:0}
  .day .dr{border-left:0;padding-left:0}
  .ch::before{display:none}
  .ch .h h3{font-size:19px}
@@ -366,7 +366,7 @@ function daySel(){app.querySelectorAll(".day").forEach(s=>{s.style.display=DS<0|
 function renderCh(){
  const vis=D.chapters.map((c,ci)=>[c,ci,P.filter(p=>p.ci===ci)]).filter(x=>x[2].length),byDay={};vis.forEach(v=>(byDay[v[0].day]??=[]).push(v));
  $("#chs").innerHTML=(vis.length?Object.keys(byDay).map(Number).sort((a,b)=>a-b).map(dk=>{const dd=D.days[dk];
-  return `<section class="day" data-day="${dk}" id="d${dk}"><div class="dl"><span class="pill">Day ${String(dk+1).padStart(2,"0")}</span><b>${esc(dd.title)}</b><span>${fd(dd.date)}</span></div><div class="dr">${byDay[dk].map(([c,ci,ps])=>{const nv=ps.filter(p=>p.v).length,np=ps.length-nv;
+  return `<section class="day" data-day="${dk}" id="d${dk}"><div class="dl"><span class="pill">Day ${String(dk+1).padStart(2,"0")}</span><b>${esc(dd.title)}</b><span class="dd">${fd(dd.date)}</span></div><div class="dr">${byDay[dk].map(([c,ci,ps])=>{const nv=ps.filter(p=>p.v).length,np=ps.length-nv;
    return `<article class="ch rv"><div class="h"><span class="pill">${esc(c.time)}</span><h3>${esc(c.title)}</h3><span class="n">${[np?`사진 ${np}`:"",nv?`영상 ${nv}`:""].filter(Boolean).join(" · ")}</span></div><p>${esc(c.desc)}</p><div class="grid">${ps.map(p=>{const k=P.indexOf(p);return `<button data-k="${k}" aria-label="${p.v?"영상 재생":"크게 보기"}"><img src="${p.src}" loading="lazy" alt="">${p.v?`<span class="pl">${ic("play")}</span><span class="du">${Math.round(p.d)}초</span>`:""}</button>`}).join("")}</div></article>`}).join("")}</div></section>`}).join(""):`<div class="empty">없어요</div>`)+`<div style="height:80px"></div>`;
  daySel();reveal()}
 async function play(id){FL="전체";DS=-1;if(!mOn)music(true);if(await load(id))openSs()}

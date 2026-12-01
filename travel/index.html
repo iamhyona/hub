@@ -31,7 +31,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
 /* 모노 알약 꼬리표 */
 .pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:1px solid currentColor;border-radius:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--sub)}
-.pill.l{color:rgba(255,255,255,.9)}
+.pill.lt{color:rgba(255,255,255,.9)}
 /* 유리 */
 .glass{background:rgba(255,255,255,.38);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 24px rgba(40,44,30,.08)}
 /* 떠 있는 메뉴 */
@@ -64,7 +64,7 @@ svg.i.p{fill:currentColor;stroke:none}
 .tl{position:absolute;left:0;right:0;top:34%;height:0;border-top:2px dashed rgba(255,255,255,.55);z-index:2;pointer-events:none}
 .tl .pill{position:absolute;left:48px;top:-13px;background:rgba(40,44,30,.35);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.7);color:#fff}
 .tl .pill i{width:6px;height:6px;border-radius:3px;background:#fff}
-.mini{position:absolute;right:24px;bottom:24px;z-index:3;width:min(380px,calc(100% - 48px));border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px;color:var(--tx);cursor:pointer}
+.mini{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(247,248,242,.82)!important;width:min(380px,calc(100% - 48px));border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px;color:var(--tx);cursor:pointer}
 .mini .th{width:56px;height:56px;border-radius:10px;background:center/cover no-repeat;flex:none}
 .mini .tx{flex:1;min-width:0}.mini b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini span{font-size:12px;color:var(--sub)}
 .mini .go{width:40px;height:40px;border-radius:20px;background:#fff;display:grid;place-items:center;flex:none}.mini .go svg.i{width:16px;height:16px;fill:currentColor;stroke:none;margin-left:2px}
@@ -194,7 +194,7 @@ svg.i.p{fill:currentColor;stroke:none}
  .hx .r,.tl,.mini,.hxmap{display:none}
  .hx .l{padding:96px 20px 28px;color:var(--tx)}
  .hx .l .bl{display:none}
- .hx .pill.l{color:var(--sub)}
+ .hx .pill.lt{color:var(--sub)}
  .hx h1{font-size:34px;margin:16px 0 0}
  .hx .stat{margin-top:24px;gap:28px;color:var(--sub)}.hx .stat b{color:var(--tx);font-size:24px}
  .sec{padding:40px 0 16px}
@@ -209,7 +209,7 @@ svg.i.p{fill:currentColor;stroke:none}
  .ah .r{order:-1;aspect-ratio:4/5;max-height:72vh}
  .ah .l{padding:28px 20px 8px;color:var(--tx)}
  .ah .l .bl{display:none}
- .ah .pill.l{color:var(--sub)}
+ .ah .pill.lt{color:var(--sub)}
  .ah h1{font-size:34px;margin-top:14px}
  .ah .sb{color:var(--sub);font-size:16px}
  .ah .btn.gl{color:var(--tx);background:var(--btn);border:0}
@@ -331,7 +331,7 @@ function home(){
  app.innerHTML=nav(logo)+`
  <section class="hx">
   <div class="l">${F?`<div class="bl" style="background-image:url('${cov(F)}')"></div>`:""}
-   <div><span class="pill l">Travel Archive</span></div>
+   <div><span class="pill lt">Travel Archive</span></div>
    <h1>지나온 길은<br>흔적으로 남아요</h1>
    <div class="stat"><div><b>${TRIPS.length}</b>여행</div><div><b>${P.toLocaleString()}</b>사진</div><div><b>${V}</b>영상</div>${K?`<div><b>${K.toLocaleString()}</b>km</div>`:""}</div>
   </div>
@@ -378,9 +378,9 @@ async function trip(id){
  const uniq=[];R.forEach(p=>{if(!uniq.find(u=>u.n===p.n))uniq.push({n:p.n,dates:[]});uniq.find(u=>u.n===p.n).dates.push(dt(p.date).m+"."+dt(p.date).d)});
  app.innerHTML=nav(`<a class="bk" href="#/" aria-label="여행 목록">${ic("back")}</a><span class="nt">${esc(T.title)}</span>`)+`
  <section class="ah"><div class="l"><div class="bl" style="background-image:url('${c}')"></div>
-  <div><span class="pill l">Trip · ${a.Y}</span></div>
+  <div><span class="pill lt">Trip · ${a.Y}</span></div>
   <h1>${esc(T.title)}</h1><div class="sb">${esc(T.sub||"")}</div>
-  <div class="mt"><span class="pill l">${rangeP(T.start,T.end)}</span><span class="pill l">${nights(T.start,T.end)}</span><span class="pill l">사진 ${T.photos} · 영상 ${T.videos}</span></div>
+  <div class="mt"><span class="pill lt">${rangeP(T.start,T.end)}</span><span class="pill lt">${nights(T.start,T.end)}</span><span class="pill lt">사진 ${T.photos} · 영상 ${T.videos}</span></div>
   <div class="acts"><button class="btn pri" id="go">${ic("play","play p")}슬라이드쇼</button><button class="btn gl" data-music aria-pressed="${mOn}">${ic("music")}음악</button></div>
  </div><div class="r" style="background-image:url('${c}')"></div></section>
  ${R.length?`<div class="wrap"><section class="sec" style="padding-bottom:0"><div class="sh rv"><div class="tt"><span class="pill">Route</span><h2>지나온 길</h2></div></div>

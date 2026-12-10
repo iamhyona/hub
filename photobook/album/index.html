@@ -80,11 +80,11 @@ function url(id,w){return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w}
 function alt(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w}
 function fit(im,id){var a=(portrait[id]?90:0)+(U[id]?180:0);im.style.transform='translate(-50%,-50%) rotate('+a+'deg)';var sw=(a%180)===90;im.style.width=sw?'100cqh':'100cqw';im.style.height=sw?'100cqw':'100cqh'}
 function tile(id,w,onclick){
- var c=mk('div','tile');var im=document.createElement('img');im.decoding='async';im.alt='';im.draggable=false;im.referrerPolicy='no-referrer';
+ var c=mk('div','tile');var im=document.createElement('img');im.decoding='async';im.loading='lazy';im.alt='';im.draggable=false;im.referrerPolicy='no-referrer';
  var tried=0;im.onerror=function(){if(!tried){tried=1;im.src=alt(id,w)}};
  im.onload=function(){portrait[id]=im.naturalHeight>im.naturalWidth;fit(im,id)};
  im.src=url(id,w);c.append(im);if(onclick)c.onclick=onclick;return c}
-function thumb(id,idx){var g=mk('div','gi');g.append(tile(id,600,function(){openLb(idx)}));return g}
+function thumb(id,idx){var g=mk('div','gi');g.append(tile(id,1400,function(){openLb(idx)}));return g}
 function build(){
  $('ht').textContent=D.title;$('hp').textContent=D.parts.length+'개의 부 · 사진 '+ALL.length+'장';
  var cv=$('cov');cv.append(tile(D.cover,1400,function(){openLb(0)}));

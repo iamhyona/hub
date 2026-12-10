@@ -122,7 +122,7 @@ function show(){
  var w=$('wrap');w.textContent='';var pg=build(PAGES[i],i+1);pg.classList.add(dir);w.append(pg);
  $('cnt').textContent=(i+1)+' / '+PAGES.length;$('fill').style.width=((i+1)/PAGES.length*100)+'%';
  $('prev').disabled=i===0;$('next').disabled=i===PAGES.length-1;
- pre(i+1);pre(i+2);try{history.replaceState(null,'','#p'+(i+1))}catch(e){}}
+ pre(i+1);pre(i+2);}
 function go(n){if(n<0||n>=PAGES.length||n===i)return;dir=n>i?'n':'p';i=n;show()}
 function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2200)}
 $('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};

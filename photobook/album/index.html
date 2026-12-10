@@ -80,7 +80,8 @@ function $(s){return document.getElementById(s)}
 function mk(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function url(id,w){return '../photos/'+id+'.jpg'}
 function alt(id,w){return '../photos/'+id+'.jpg'}
-function fit(im,id){im.style.transform='translate(-50%,-50%)';im.style.width='100cqw';im.style.height='100cqh'}
+var U={};try{U=JSON.parse(localStorage.getItem('pb-u')||'{}')}catch(e){}
+function fit(im,id){var a=U[id]?180:0;im.style.transform='translate(-50%,-50%) rotate('+a+'deg)';im.style.width='100cqw';im.style.height='100cqh'}
 function tile(id,w,onclick){
  var c=mk('div','tile');var im=document.createElement('img');im.decoding='async';im.loading='lazy';im.alt='';im.draggable=false;im.referrerPolicy='no-referrer';
  var tried=0;im.onerror=function(){if(!tried){tried=1;im.src=alt(id,w)}};
@@ -105,7 +106,8 @@ function renderLb(){
  var x=mk('button','lbc x','×');x.onclick=closeLb;
  var pv=mk('button','lbc p');pv.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';pv.disabled=cur===0;pv.onclick=function(){if(cur>0){cur--;renderLb()}};
  var nx=mk('button','lbc n');nx.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';nx.disabled=cur===ALL.length-1;nx.onclick=function(){if(cur<ALL.length-1){cur++;renderLb()}};
-   box.append(x,pv,nx);
+   var rt=mk('button','lbc r');rt.setAttribute('aria-label','180도 회전');rt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg>';rt.onclick=function(){U[id]=!U[id];try{var t=JSON.parse(localStorage.getItem('pb-u')||'{}');t[id]=!!U[id];localStorage.setItem('pb-u',JSON.stringify(t))}catch(e){}renderLb()};
+box.append(x,pv,nx,rt);
 }
 $('lb').onclick=function(e){if(e.target.id==='lb')closeLb()};
 document.addEventListener('keydown',function(e){if(cur<0)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'&&cur>0){cur--;renderLb()}if(e.key==='ArrowRight'&&cur<ALL.length-1){cur++;renderLb()}});

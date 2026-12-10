@@ -78,8 +78,8 @@ var ALL=[];D.parts.forEach(function(p){p.ids.forEach(function(id){ALL.push(id)})
 var cur=-1;
 function $(s){return document.getElementById(s)}
 function mk(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function url(id,w){return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w+'&v=2'}
-function alt(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w+'&v=2'}
+function url(id,w){return '../photos/'+id+'.jpg'}
+function alt(id,w){return '../photos/'+id+'.jpg'}
 function fit(im,id){im.style.transform='translate(-50%,-50%)';im.style.width='100cqw';im.style.height='100cqh'}
 function tile(id,w,onclick){
  var c=mk('div','tile');var im=document.createElement('img');im.decoding='async';im.loading='lazy';im.alt='';im.draggable=false;im.referrerPolicy='no-referrer';

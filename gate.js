@@ -45,6 +45,7 @@
     if (p.aud !== CID || !p.email_verified || OWNER.indexOf(e) < 0) { send('deny', '', e); document.getElementById('hnGateErr').textContent = (e || '이 계정') + '은 들어올 수 없어요'; return; }
     try { localStorage.setItem(KEY, JSON.stringify({ e: e, exp: Date.now() + 30 * DAY })); } catch (x) {}
     send('login', '', e); watch();
+    window.hnCred = r.credential; setTimeout(function () { window.dispatchEvent(new Event('hncred')); }, 0);   // 2027-01-01 가계부 · 기록: 이 로그인으로 서버 열쇠까지 한 번에 받음
     de.classList.remove('hngate'); var g = document.getElementById('hnGate'); if (g) g.remove(); hide.remove();
   }
   if (document.body) box(); else document.addEventListener('DOMContentLoaded', box);

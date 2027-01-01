@@ -108,7 +108,7 @@ html .lcd-label .copy{font:400 9px "Silkscreen",monospace!important;letter-spaci
 /* PARK HYONA APPS 허브 (2026-10-31) — 업무 · 생활 · 게임 */
 const S=[
  {t:"WORK",a:[
-  {u:"plysh",en:"PLYSH",nm:"플리쉬",c:"#4f8cff",ic:"plysh/apple-touch-icon.png"},
+  {u:"plysh",en:"PLYSH",nm:"플리쉬",c:"#4f8cff",ic:"hub/plysh-icon.png",h:"https://plysh-app.pages.dev/"},
   {u:"pitch-master",en:"PITCH",nm:"핏치",c:"#3b82f6",ic:"pitch-master/apple-touch-icon.png?v=3"},
   {u:"proof",en:"PROOF",nm:"사양서 · 라벨 도우미",c:"#f2b000",ic:"proof/apple-touch-icon.png"},
   {u:"worktime",en:"WORK TIME",nm:"근무표",c:"#34d399",sv:"wt"},
@@ -144,7 +144,7 @@ const SV={
  alarm:c=>`<rect width="60" height="60" fill="#2a2310"/><circle cx="30" cy="33" r="15" fill="none" stroke="${c}" stroke-width="3"/><path d="M30 25v8l5 4" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 19l7-6M47 19l-7-6" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M20 47l-3 4M40 47l3 4" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PL='<svg viewBox="0 0 10 12" shape-rendering="crispEdges" fill="currentColor"><rect x="0" y="0" width="2" height="12"/><rect x="2" y="1" width="2" height="10"/><rect x="4" y="3" width="2" height="6"/><rect x="6" y="4" width="2" height="4"/><rect x="8" y="5" width="2" height="2"/></svg>';
-document.getElementById("list").innerHTML=S.map(s=>`<div class="sec">${s.t}</div>`+s.a.map(g=>`<a class="it" style="--c:${g.c}" href="${HOST}${g.u}/"><span class="ic">${g.sv?`<svg viewBox="0 0 60 60" aria-hidden="true">${SV[g.sv](g.c)}</svg>`:`<img src="${HOST}${g.ic}" alt="" data-k="${g.u}" onerror="this.onerror=null;this.src=FB[this.dataset.k]||''">`}</span><div class="tx"><div class="gn"><b>${esc(g.nm)}</b><i>${g.en}</i></div></div><span class="pl">${PL}</span></a>`).join("")).join("");
+document.getElementById("list").innerHTML=S.map(s=>`<div class="sec">${s.t}</div>`+s.a.map(g=>`<a class="it" style="--c:${g.c}" href="${g.h||HOST+g.u+"/"}"><span class="ic">${g.sv?`<svg viewBox="0 0 60 60" aria-hidden="true">${SV[g.sv](g.c)}</svg>`:`<img src="${HOST}${g.ic}" alt="" data-k="${g.u}" onerror="this.onerror=null;this.src=FB[this.dataset.k]||''">`}</span><div class="tx"><div class="gn"><b>${esc(g.nm)}</b><i>${g.en}</i></div></div><span class="pl">${PL}</span></a>`).join("")).join("");
 try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.getElementById("inst").remove()}catch(e){}
 </script>
 
